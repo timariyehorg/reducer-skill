@@ -13,8 +13,8 @@ episode, voices it, and publishes it to the show's RSS feed.
 
 Needs two values from the environment. If either is missing, stop and tell the user how to get it.
 
-- `REDUCER_API_KEY`: an API key (`rdc_live_…`), created at https://app.reducerai.com/keys.
-  It is shown once; the user stores it in their shell env. A "Push segments only" key can
+- `REDUCER_API_KEY`: an API key (`rdc_live_…`), created at https://app.reducerai.com/keys
+  on a Pro account (https://reducerai.com/pricing). It is shown once; the user stores it in their shell env. A "Push segments only" key can
   do everything on this page except the duplicate check and one-call episodes; a "Full
   access" key acts as the user on the whole REST API.
 - `REDUCER_SHOW`: the show's slug (or id), as in the show's URL in the app, e.g. `daily-brief`.
@@ -126,6 +126,8 @@ left today than the brief needs; nothing was pushed.
 - 401 `This API key can only push segments`: the call needs a full-access key.
 - 404 `Podcast not found`: wrong slug, or the key belongs to another account.
 - 403 `email_unverified`: the account must confirm its email before link voicing.
+- 403 `plan_required`: the account is on Free; agent pushes need Pro. Tell the user to
+  upgrade at https://app.reducerai.com/billing.
 - 400: bad body; check `content` is non-empty.
 
 ## Everything else
